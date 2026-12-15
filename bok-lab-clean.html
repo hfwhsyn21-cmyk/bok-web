@@ -1,4 +1,313 @@
-/span>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title></title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --red-main: #c8102e;
+      --red-dark: #9e0b23;
+      --red-soft: #fdebed;
+      --red-border: #f5c2c7;
+      --bg-page: #f4f6f8;
+      --text-main: #1f2937;
+    }
+
+    body.lab-body {
+      
+  background-color: var(--bg-page);
+  background-image: url("./bg-ibok.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  color: var(--text-main);
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  line-height: 1.65;
+}
+
+    
+
+    .lab-badge {
+      background-color: var(--red-soft);
+      color: var(--red-main);
+      border: 1px solid var(--red-border);
+      padding: 0.45rem 0.85rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .workflow-card {
+      max-width: 560px;
+      border-top: 5px solid var(--red-main);
+    }
+
+    .accent-line {
+      width: 52px;
+      height: 4px;
+      background-color: var(--red-main);
+      margin: 0 auto;
+      border-radius: 2px;
+    }
+
+    .lab-progress-bar {
+      background-color: var(--red-main);
+      transition: width 0.3s ease;
+    }
+
+    .step-label {
+      color: #6c757d;
+      font-size: 0.85rem;
+    }
+
+    .step-label.active {
+      color: var(--red-main);
+      font-weight: 700;
+    }
+
+    .step-heading {
+      font-size: 1.08rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .form-label {
+      font-size: 0.95rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .form-control,
+    .btn {
+      font-size: 0.96rem;
+    }
+
+    .field-hint {
+      font-size: 0.82rem;
+      color: #64748b;
+    }
+
+    .ltr-inline {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+    }
+
+    .btn-lab-red {
+      background-color: var(--red-main);
+      border: 2px solid var(--red-main);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .btn-lab-red:hover,
+    .btn-lab-red:focus {
+      background-color: var(--red-dark);
+      border-color: var(--red-dark);
+      color: #ffffff;
+    }
+
+    .btn-lab-red-outline {
+      background-color: #ffffff;
+      border: 2px solid var(--red-main);
+      color: var(--red-main);
+      font-weight: 600;
+    }
+
+    .btn-lab-red-outline:hover,
+    .btn-lab-red-outline:focus {
+      background-color: var(--red-main);
+      border-color: var(--red-main);
+      color: #ffffff;
+    }
+
+    .lab-link,
+    .quick-links a {
+      color: var(--red-main);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+
+    .lab-link:hover,
+    .quick-links a:hover {
+      color: var(--red-dark);
+      text-decoration: underline;
+    }
+
+    .otp-timer-box {
+      background-color: var(--red-soft);
+      border: 1px solid var(--red-border);
+      color: var(--red-dark);
+      border-radius: 0.65rem;
+      padding: 0.6rem 0.9rem;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .letter-spacing-otp {
+      letter-spacing: 0.45rem;
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+
+    .api-log-box {
+      background-color: #0f172a;
+      color: #e2e8f0;
+      border-radius: 0.75rem;
+      padding: 0.85rem;
+      font-size: 0.8rem;
+      direction: ltr;
+      text-align: left;
+      overflow-x: auto;
+      max-height: 190px;
+    }
+
+    .summary-check {
+      width: 54px;
+      height: 54px;
+      line-height: 54px;
+      border-radius: 50%;
+      background-color: var(--red-soft);
+      color: var(--red-main);
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body class="lab-body">
+
+  <!-- الهيدر وشعار بنك الخرطوم -->
+  <header class="site-header bg-white border-bottom py-3">
+    <div class="container d-flex justify-content-between align-items-center flex-wrap gap-2">
+      <a href="#" onclick="location.reload(); return false;" class="brand-link d-inline-flex align-items-center text-decoration-none">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 220" width="175" height="64" aria-label="شعار بنك الخرطوم">
+          <defs>
+            <radialGradient id="labGreenGrad" cx="62%" cy="52%" r="55%">
+              <stop offset="0%" stop-color="#e8f5e9"/>
+              <stop offset="35%" stop-color="#66bb6a"/>
+              <stop offset="75%" stop-color="#008f4c"/>
+              <stop offset="100%" stop-color="#006837"/>
+            </radialGradient>
+            <clipPath id="labCircleClip">
+              <circle cx="115" cy="110" r="68"/>
+            </clipPath>
+          </defs>
+          <g clip-path="url(#labCircleClip)">
+            <circle cx="115" cy="110" r="68" fill="url(#labGreenGrad)"/>
+            <g fill="none" stroke="#ffd100" stroke-width="5.5">
+              <polyline points="145,25 60,110 145,195"/>
+              <polyline points="158,25 73,110 158,195"/>
+              <polyline points="171,25 86,110 171,195"/>
+            </g>
+          </g>
+          <g fill="#111111">
+            <text x="385" y="108" font-family="'Amiri', 'Traditional Arabic', serif" font-size="68" font-weight="bold" text-anchor="middle" direction="rtl">بنك الخرطوم</text>
+            <text x="385" y="155" font-family="'Times New Roman', Georgia, serif" font-size="38" font-weight="600" text-anchor="middle">Bank of Khartoum</text>
+          </g>
+        </svg>
+      </a>
+      
+    </div>
+  </header>
+
+  <main class="container my-4">
+    <div class="workflow-card mx-auto bg-white p-4 p-md-5 rounded-4 shadow-sm">
+
+      <!-- مؤشر الخطوات -->
+      <div class="steps-indicator mb-4">
+        <div class="d-flex justify-content-between text-center fw-semibold mb-2">
+          <span class="step-label active" data-step-indicator="1">1. الدخول</span>
+          <span class="step-label" data-step-indicator="2">2. كود التحقق</span>
+          <span class="step-label" data-step-indicator="3">3. تحديث البيانات</span>
+          <span class="step-label" data-step-indicator="4">4. التأكيد</span>
+        </div>
+        <div class="progress" style="height: 6px;">
+          <div id="progressBar" class="progress-bar lab-progress-bar" style="width: 25%;"></div>
+        </div>
+      </div>
+
+      <!-- رسالة تنبيه عامة -->
+      <div id="statusAlert" class="alert d-none" role="alert"></div>
+
+      <!-- الخطوة 1: شاشة البداية -->
+      <div id="step-welcome" class="workflow-step active text-center">
+        <div class="accent-line mb-3"></div>
+        <h1 class="h5 fw-bold mb-2">الخدمات المصرفية</h1>
+        <p class="text-muted small mb-4">
+          اختر مسار الدخول لبدء تجربة تسجيل الدخول وطلب كود التحقق ثم تحديث البيانات.
+        </p>
+
+        <div class="d-grid gap-3">
+          <button type="button" id="btnIbokLogin" class="btn btn-lg btn-lab-red">
+            iBOK Login
+          </button>
+          <button type="button" id="btnIbokPlusLogin" class="btn btn-lg btn-lab-red-outline">
+            iBOK+ Login
+          </button>
+        </div>
+
+        <nav class="quick-links mt-4 pt-3 border-top d-flex flex-wrap justify-content-center gap-3">
+          <a href="#about" onclick="return false;">عن الخدمة</a>
+          <a href="#terms" onclick="return false;">الشروط والأحكام</a>
+          <a href="#branches" onclick="return false;">الفروع والصرافات</a>
+          <a href="#support" onclick="return false;">الدعم</a>
+        </nav>
+      </div>
+
+      <!-- الخطوة 2: اسم المستخدم أو رقم الحساب + كلمة المرور -->
+      <div id="step-credentials" class="workflow-step d-none">
+        <div class="d-flex justify-content-between align-items-center mb-3 gap-2">
+          <h2 class="step-heading mb-0" id="loginChannelTitle">تسجيل الدخول — iBOK Login</h2>
+          <button type="button" class="btn btn-sm btn-link text-decoration-none lab-link flex-shrink-0" data-back-to="welcome">
+            رجوع
+          </button>
+        </div>
+
+        <form id="credentialsForm" novalidate>
+          <div class="mb-3">
+            <label for="usernameInput" class="form-label fw-semibold">اسم المستخدم أو رقم الحساب</label>
+            <input type="text" class="form-control form-control-lg" id="usernameInput"
+                   placeholder="أدخل اسم المستخدم أو رقم الحساب" required>
+            <div class="field-hint mt-1">
+              مثال: <span class="ltr-inline">test_user_01</span> أو <span class="ltr-inline">10293847</span>
+            </div>
+            <div class="invalid-feedback">يرجى إدخال اسم المستخدم أو رقم الحساب.</div>
+          </div>
+
+          <div class="mb-3">
+            <label for="passwordInput" class="form-label fw-semibold">كلمة المرور</label>
+            <div class="input-group input-group-lg">
+              <input type="password" class="form-control" id="passwordInput"
+                     placeholder="أدخل كلمة المرور" minlength="4" required>
+              <button class="btn btn-outline-secondary" type="button" id="togglePasswordBtn">
+                إظهار
+              </button>
+              <div class="invalid-feedback">يرجى إدخال كلمة مرور (4 أحرف على الأقل).</div>
+            </div>
+          </div>
+
+          <div class="d-grid gap-2 mt-4">
+            <button type="submit" id="submitCredentialsBtn" class="btn btn-lg btn-lab-red">
+              متابعة وطلب كود التحقق
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- الخطوة 3: إدخال كود التحقق (OTP) + عداد 5 دقائق -->
+      <div id="step-otp" class="workflow-step d-none">
+        <div class="d-flex justify-content-between align-items-center mb-3 gap-2">
+          <h2 class="step-heading mb-0">التحقق الثنائي (كود التحقق)</h2>
+          <button type="button" class="btn btn-sm btn-link text-decoration-none lab-link flex-shrink-0" data-back-to="credentials">
+            تعديل البيانات
+          </button>
+        </div>
+
+        <div class="otp-timer-box d-flex justify-content-between align-items-center mb-3">
+          <span>صلاحية الكود تنتهي خلال:</span>
+          <span id="otpCountdown" class="ltr-inline fw-bold">05:00</span>
         </div>
 
         <p class="text-muted small mb-3">
@@ -417,4 +726,37 @@ if (securityQuestionSelect && securityQuestionInput) {
         document.getElementById("summaryBox").innerHTML = `
           <div><strong>القناة:</strong> ${escapeHtml(state.updatedData.channel)}</div>
           <div><strong>اسم المستخدم أو رقم الحساب:</strong> <span class="ltr-inline">${escapeHtml(state.updatedData.accountOrUser)}</span></div>
-          <div><strong>الاسم الكامل:</strong> ${escapeHtml(state.updatedData.fullName
+          <div><strong>الاسم الكامل:</strong> ${escapeHtml(state.updatedData.fullName)}</div>
+          <div><strong>رقم الهاتف:</strong> <span class="ltr-inline">${escapeHtml(state.updatedData.phone)}</span></div>
+          <div><strong>أسئلة الأمان:</strong> ${escapeHtml(state.updatedData.securityQuestion || "")}</div>
+
+          <div><strong>المدينة / الولاية:</strong> ${escapeHtml(state.updatedData.city)}</div>
+          <div><strong>الملاحظات:</strong> ${escapeHtml(state.updatedData.notes)}</div>
+        `;
+
+        hideAlert();
+        setStep("summary", 4, 100);
+      });
+
+      document.getElementById("restartLabBtn").addEventListener("click", () => {
+        clearInterval(state.timerId);
+        credentialsForm.reset();
+        otpForm.reset();
+        updateProfileForm.reset();
+        credentialsForm.classList.remove("was-validated");
+        otpForm.classList.remove("was-validated");
+        updateProfileForm.classList.remove("was-validated");
+        apiResponseBox.textContent = "في انتظار إرسال الطلب...";
+        hideAlert();
+        setStep("welcome", 1, 25);
+      });
+
+      function escapeHtml(text) {
+        const div = document.createElement("div");
+        div.textContent = text;
+        return div.innerHTML;
+      }
+    });
+  </script>
+</body>
+</html>
