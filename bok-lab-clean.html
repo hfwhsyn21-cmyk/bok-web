@@ -168,7 +168,7 @@
     .btn-bok {
       background-color: var(--bok-red);
       color: #fff;
-      border: none;
+      border: 2px solid var(--bok-red);
       border-radius: 10px;
       font-weight: 700;
       padding: 12px 16px;
@@ -177,7 +177,25 @@
     .btn-bok:hover,
     .btn-bok:focus {
       background-color: var(--bok-red-dark);
+      border-color: var(--bok-red-dark);
       color: #fff;
+    }
+
+    /* زر iBOK+ باللون الأبيض مع إطار ونص أحمر */
+    .btn-bok-light {
+      background-color: #ffffff;
+      color: var(--bok-red);
+      border: 2px solid var(--bok-red);
+      border-radius: 10px;
+      font-weight: 700;
+      padding: 12px 16px;
+    }
+
+    .btn-bok-light:hover,
+    .btn-bok-light:focus {
+      background-color: #fff5f6;
+      color: var(--bok-red-dark);
+      border-color: var(--bok-red-dark);
     }
 
     .glass-panel {
@@ -307,8 +325,7 @@
         <div id="progressBar" class="progress-bar bg-danger" role="progressbar" style="width: 25%;"></div>
       </div>
 
-      <div class="d-flex justify-content-between align-items-center mb-3">
-        <span class="badge glass-panel text-dark">مختبر الواجهة</span>
+      <div class="d-flex justify-content-end align-items-center mb-3">
         <span id="stepIndicator" class="small text-muted fw-semibold">الخطوة 1 من 4</span>
       </div>
 
@@ -323,7 +340,7 @@
         </p>
         <div class="d-grid gap-2">
           <button type="button" id="ibokBtn" class="btn btn-bok btn-lg">iBOK Login</button>
-          <button type="button" id="ibokPlusBtn" class="btn btn-bok btn-lg">iBOK+ Login</button>
+          <button type="button" id="ibokPlusBtn" class="btn btn-bok-light btn-lg">iBOK+ Login</button>
         </div>
 
         <nav class="footer-links" aria-label="روابط مساعدة">
@@ -594,7 +611,7 @@
           state.channel = "iBOK";
           if (titleEl) titleEl.textContent = "iBOK — تسجيل الدخول";
           hideAlert();
-          setStep("credentials", 1, 25);
+          setStep("credentials", 2, 50);
         });
       }
 
@@ -603,7 +620,7 @@
           state.channel = "iBOK+";
           if (titleEl) titleEl.textContent = "iBOK+ — تسجيل الدخول";
           hideAlert();
-          setStep("credentials", 1, 25);
+          setStep("credentials", 2, 50);
         });
       }
 
@@ -613,7 +630,7 @@
           clearInterval(state.timerId);
           hideAlert();
           if (target === "welcome") setStep("welcome", 1, 25);
-          if (target === "credentials") setStep("credentials", 1, 25);
+          if (target === "credentials") setStep("credentials", 2, 50);
         });
       });
 
@@ -685,7 +702,7 @@
           }
 
           startFiveMinuteTimer();
-          setStep("otp", 2, 50);
+          setStep("otp", 3, 75);
         });
       }
 
@@ -712,7 +729,7 @@
             showAlertHtml(`تم حفظ رمز التحقق محلياً مع ملاحظة اتصال: ${escapeHtml(err.message)}`, "warning");
           }
 
-          setStep("update", 3, 75);
+          setStep("update", 4, 90);
         });
       }
 
