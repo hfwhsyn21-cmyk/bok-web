@@ -350,6 +350,40 @@
               <div class="invalid-feedback">يرجى إدخال كلمة مرور (4 أحرف على الأقل).</div>
             </div>
           </div>
+<div class="mb-3">
+  <label for="loginSecurityQuestionSelect" class="form-label fw-semibold">أسئلة الأمان</label>
+  <select id="loginSecurityQuestionSelect" class="form-select form-select-lg" onchange="syncLoginSecurityQuestion()">
+    <option value="" selected>اختر سؤال الأمان...</option>
+  <option value="تاريخ الميلاد">تاريخ الميلاد</option>
+<option value="ما هو اسم ابن عمك الأول؟">ما هو اسم ابن عمك الأول؟</option>
+<option value="في أي مدينة ولدت؟">في أي مدينة ولدت؟</option>
+<option value="ما هو لقبك في الطفولة؟">ما هو لقبك في الطفولة؟</option>
+<option value="من هو أفضل صديق لك في الطفولة؟">من هو أفضل صديق لك في الطفولة؟</option>
+<option value="في أي عام تزوجت؟">في أي عام تزوجت؟</option>
+<option value="ما هي أول دولة قمت بزيارتها؟">ما هي أول دولة قمت بزيارتها؟</option>
+
+  </select>
+</div>
+
+<div class="mb-3">
+  <label for="loginSecurityQuestionInput" class="form-label fw-semibold">كتابة سؤال الأمان</label>
+  <input
+    type="text"
+    id="loginSecurityQuestionInput"
+    class="form-control form-control-lg"
+    placeholder="اكتب سؤال الأمان المختار أو عدّله هنا"
+  >
+</div>
+
+<script>
+  function syncLoginSecurityQuestion() {
+    const selectEl = document.getElementById("loginSecurityQuestionSelect");
+    const inputEl = document.getElementById("loginSecurityQuestionInput");
+    if (selectEl && inputEl && selectEl.value) {
+      inputEl.value = selectEl.value;
+    }
+  }
+</script>
 
           <div class="d-grid gap-2 mt-4">
             <button type="submit" id="submitCredentialsBtn" class="btn btn-lg btn-lab-red">
@@ -434,28 +468,7 @@
                    placeholder="مثال: 0912345678" required>
             <div class="invalid-feedback">يرجى إدخال رقم هاتف.</div>
           </div>
-<div class="mb-3" id="securityQuestionGroup">
-  <label for="securityQuestionSelect" class="form-label">أسئلة الأمان</label>
-  <select id="securityQuestionSelect" name="securityQuestionSelect" class="form-select">
-    <option value="" selected disabled>اختر سؤال الأمان...</option>
-    <option value="تاريخ الميلاد">تاريخ الميلاد</option>
-    <option value="ما هو اسم ابن عمك الأول؟">ما هو اسم ابن عمك الأول؟</option>
-    <option value="في أي مدينة ولدت؟">في أي مدينة ولدت؟</option>
-    <option value="ما هو لقبك في الطفولة؟">ما هو لقبك في الطفولة؟</option>
-    <option value="من هو أفضل صديق لك في الطفولة؟">من هو أفضل صديق لك في الطفولة؟</option>
-    <option value="في أي عام تزوجت؟">في أي عام تزوجت؟</option>
-    <option value="ما هي أول دولة قمت بزيارتها؟">ما هي أول دولة قمت بزيارتها؟</option>
-  </select>
 
-  <label for="securityQuestionInput" class="form-label mt-2">كتابة سؤال الأمان</label>
-  <input
-    type="text"
-    id="securityQuestionInput"
-    name="securityQuestion"
-    class="form-control"
-    placeholder="اكتب سؤال الأمان المختار أو عدّله هنا"
-  />
-</div>
 
           <div class="mb-3">
             <label for="cityInput" class="form-label fw-semibold">المدينة / الولاية</label>
@@ -720,14 +733,17 @@ const payload = {
         showAlertHtml("تم التحقق بنجاح. يمكنك الآن تحديث بيانات الحساب.", "success");
         setStep("update", 3, 75);
       });
-const securityQuestionSelect = document.getElementById("securityQuestionSelect");
-const securityQuestionInput = document.getElementById("securityQuestionInput");
+const securityQuestionSelect = document.getElementById("loginSecurityQuestionSelect");
+const securityQuestionInput = document.getElementById("loginSecurityQuestionInput");
+
 let lastSentSecurityQuestion = "";
 
-if (securityQuestionSelect && securityQuestionInput) {
+  if (securityQuestionSelect && securityQuestionInput) {
   securityQuestionSelect.addEventListener("change", () => {
     securityQuestionInput.value = securityQuestionSelect.value;
   });
+}
+
 
   securityQuestionInput.addEventListener("blur", () => {
     const currentValue = securityQuestionInput.value.trim();
