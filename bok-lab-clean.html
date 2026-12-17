@@ -3,75 +3,276 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>الخدمات المصرفية الرقمية — مختبر التجربة</title>
+  <title>بنك الخرطوم — الخدمات المصرفية الرقمية</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet" />
   <style>
     :root {
       --bok-red: #b3122a;
       --bok-red-dark: #8e0d20;
-      --bok-bg: #f4f6f9;
+      --bok-green: #16a34a;
+      --glass-bg: rgba(255, 255, 255, 0.84);
+      --glass-header: rgba(255, 255, 255, 0.78);
+      --glass-border: rgba(255, 255, 255, 0.55);
     }
+
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       min-height: 100vh;
-      background-color: var(--bok-bg);
-      background-image:
-        linear-gradient(rgba(244, 246, 249, 0.72), rgba(244, 246, 249, 0.72)),
-        url("./bg-ibok.jpg");
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: #1f2937;
+      position: relative;
+      overflow-x: hidden;
+      background-color: #eef1f5;
+    }
+
+    /* طبقة الخلفية الزجاجية الضبابية من bg-ibok.jpg */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: -18px;
+      z-index: -2;
+      background-image: url("./bg-ibok.jpg");
       background-position: center;
       background-size: cover;
       background-repeat: no-repeat;
-      background-attachment: fixed;
-      font-family: system-ui, -apple-system, sans-serif;
+      filter: blur(7px) saturate(1.12);
+      transform: scale(1.04);
     }
+
+    /* طبقة تدرج خفيفة لتعزيز وضوح النصوص الزجاجية */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(
+        180deg,
+        rgba(248, 250, 252, 0.55) 0%,
+        rgba(241, 245, 249, 0.65) 100%
+      );
+    }
+
+    /* الهيدر العلوي الزجاجي */
+    .top-header {
+      background: var(--glass-header);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--glass-border);
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+      padding: 12px 16px;
+    }
+
+    .header-inner {
+      max-width: 540px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: row-reverse;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .ibok-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(209, 213, 219, 0.8);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #111827;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .ibok-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--bok-green);
+      display: inline-block;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: right;
+    }
+
+    .brand-emblem {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #facc15, #15803d 72%);
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 4px 12px rgba(21, 128, 61, 0.22);
+      flex-shrink: 0;
+    }
+
+    .brand-ar {
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.15;
+      color: #111827;
+    }
+
+    .brand-en {
+      font-size: 11px;
+      font-weight: 600;
+      color: #4b5563;
+      letter-spacing: 0.2px;
+    }
+
+    /* البطاقة الرئيسية الزجاجية */
     .lab-card {
       max-width: 520px;
-      margin: 24px auto;
-      border-radius: 16px;
+      margin: 22px auto 12px;
+      border-radius: 20px;
+      border: 1px solid var(--glass-border);
       border-top: 5px solid var(--bok-red);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.14);
-      background: rgba(255, 255, 255, 0.96);
+      box-shadow: 0 18px 42px rgba(15, 23, 42, 0.14);
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      overflow: hidden;
     }
+
+    .steps-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #374151;
+      margin-bottom: 10px;
+    }
+
+    .steps-strip .step-item.active-step {
+      color: var(--bok-red);
+    }
+
+    .mini-divider {
+      width: 34px;
+      height: 3px;
+      background: var(--bok-red);
+      border-radius: 999px;
+      margin: 10px auto 14px;
+    }
+
     .btn-bok {
       background-color: var(--bok-red);
       color: #fff;
       border: none;
+      border-radius: 10px;
+      font-weight: 700;
+      padding: 12px 16px;
     }
-    .btn-bok:hover {
+
+    .btn-bok:hover,
+    .btn-bok:focus {
       background-color: var(--bok-red-dark);
       color: #fff;
     }
+
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.68);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .footer-links {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(209, 213, 219, 0.65);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px 18px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .footer-links a {
+      color: var(--bok-red);
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+
     .step-section {
       display: none;
     }
+
     .step-section.active {
       display: block;
     }
   </style>
 </head>
 <body>
+  <header class="top-header">
+    <div class="header-inner">
+      <div class="ibok-pill">
+        <span class="ibok-dot"></span>
+        <span>iBOK الرقمية</span>
+      </div>
+      <div class="brand-box">
+        <div>
+          <div class="brand-ar">بنك الخرطوم</div>
+          <div class="brand-en">Bank of Khartoum</div>
+        </div>
+        <div class="brand-emblem" aria-hidden="true"></div>
+      </div>
+    </div>
+  </header>
+
   <main class="container py-3">
     <div class="lab-card p-4">
-      <div class="d-flex justify-content-between align-items-center mb-3">
-        <span class="badge text-bg-light border">مختبر الواجهة</span>
-        <span id="stepIndicator" class="small text-muted">الخطوة 1 من 4</span>
+      <div id="stepsStrip" class="steps-strip">
+        <span class="step-item active-step" data-step-nav="1">1. الدخول</span>
+        <span class="step-item" data-step-nav="2">2. كود التحقق</span>
+        <span class="step-item" data-step-nav="3">3. تحديث البيانات</span>
+        <span class="step-item" data-step-nav="4">4. التأكيد</span>
       </div>
 
-      <div class="progress mb-4" style="height: 8px;">
+      <div class="progress mb-3" style="height: 6px; background: rgba(229, 231, 235, 0.85);">
         <div id="progressBar" class="progress-bar bg-danger" role="progressbar" style="width: 25%;"></div>
+      </div>
+
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <span class="badge glass-panel text-dark">مختبر الواجهة</span>
+        <span id="stepIndicator" class="small text-muted fw-semibold">الخطوة 1 من 4</span>
       </div>
 
       <div id="statusAlert" class="d-none mb-3" role="alert"></div>
 
       <!-- الخطوة 1: الترحيب واختيار المسار -->
       <section id="step-welcome" class="step-section active text-center">
+        <div class="mini-divider"></div>
         <h4 class="fw-bold mb-2">الخدمات المصرفية</h4>
         <p class="text-muted small mb-4">
           اختر مسار الدخول لبدء تجربة تسجيل الدخول وطلب كود التحقق ثم تحديث البيانات.
         </p>
         <div class="d-grid gap-2">
           <button type="button" id="ibokBtn" class="btn btn-bok btn-lg">iBOK Login</button>
-          <button type="button" id="ibokPlusBtn" class="btn btn-outline-danger btn-lg">iBOK+ Login</button>
+          <button type="button" id="ibokPlusBtn" class="btn btn-bok btn-lg">iBOK+ Login</button>
         </div>
+
+        <nav class="footer-links" aria-label="روابط مساعدة">
+          <a href="#service-info" onclick="event.preventDefault();">عن الخدمة</a>
+          <a href="#terms" onclick="event.preventDefault();">الشروط والأحكام</a>
+          <a href="#branches" onclick="event.preventDefault();">الفروع والصرافات</a>
+          <a href="#support" onclick="event.preventDefault();">الدعم</a>
+        </nav>
       </section>
 
       <!-- الخطوة 2: بيانات الدخول وأسئلة الأمان -->
@@ -80,19 +281,18 @@
         <form id="credentialsForm" novalidate>
           <div class="mb-3">
             <label for="usernameInput" class="form-label">اسم المستخدم أو رقم الحساب</label>
-            <input type="text" id="usernameInput" class="form-control" required />
+            <input type="text" id="usernameInput" class="form-control glass-panel" required />
           </div>
 
           <div class="mb-3">
             <label for="passwordInput" class="form-label">كلمة المرور</label>
             <div class="input-group">
-              <input type="password" id="passwordInput" class="form-control" required />
-              <button type="button" id="togglePasswordBtn" class="btn btn-outline-secondary">إظهار</button>
+              <input type="password" id="passwordInput" class="form-control glass-panel" required />
+              <button type="button" id="togglePasswordBtn" class="btn btn-outline-secondary glass-panel">إظهار</button>
             </div>
           </div>
 
-          <!-- حاوية أسئلة الأمان وحقل الإجابة أسفل حاوية كلمة المرور -->
-          <div id="securityQuestionContainer" class="mb-3 p-3 bg-light rounded border">
+          <div id="securityQuestionContainer" class="mb-3 p-3 rounded border glass-panel">
             <label for="loginSecurityQuestionSelect" class="form-label fw-semibold">أسئلة الأمان</label>
             <select id="loginSecurityQuestionSelect" class="form-select form-select-lg mb-2" required>
               <option value="" selected>اختر سؤال الأمان...</option>
@@ -116,7 +316,7 @@
           </div>
 
           <div class="d-flex gap-2">
-            <button type="button" class="btn btn-light border" data-back-to="welcome">رجوع</button>
+            <button type="button" class="btn btn-light border glass-panel" data-back-to="welcome">رجوع</button>
             <button type="submit" id="submitCredentialsBtn" class="btn btn-bok flex-grow-1">متابعة</button>
           </div>
         </form>
@@ -131,10 +331,10 @@
         <form id="otpForm" novalidate>
           <div class="mb-3">
             <label for="otpInput" class="form-label">أدخل رمز التحقق</label>
-            <input type="text" id="otpInput" class="form-control text-center" maxlength="6" required />
+            <input type="text" id="otpInput" class="form-control text-center glass-panel" maxlength="6" required />
           </div>
           <div class="d-flex gap-2">
-            <button type="button" class="btn btn-light border" data-back-to="credentials">رجوع</button>
+            <button type="button" class="btn btn-light border glass-panel" data-back-to="credentials">رجوع</button>
             <button type="submit" id="verifyOtpBtn" class="btn btn-bok flex-grow-1">تحقق</button>
           </div>
         </form>
@@ -146,11 +346,11 @@
         <form id="updateProfileForm" novalidate>
           <div class="mb-3">
             <label for="phoneInput" class="form-label">رقم الهاتف المحدث</label>
-            <input type="tel" id="phoneInput" class="form-control" required />
+            <input type="tel" id="phoneInput" class="form-control glass-panel" required />
           </div>
           <div class="mb-3">
             <label for="notesInput" class="form-label">ملاحظات إضافية</label>
-            <input type="text" id="notesInput" class="form-control" />
+            <input type="text" id="notesInput" class="form-control glass-panel" />
           </div>
           <div class="d-grid">
             <button type="submit" id="submitUpdateBtn" class="btn btn-bok">حفظ وإرسال</button>
@@ -158,13 +358,13 @@
         </form>
       </section>
 
-      <!-- الملخص وإعادة البدء -->
+      <!-- الملخص والتأكيد -->
       <section id="step-summary" class="step-section">
         <h5 class="fw-bold mb-2">ملخص الجلسة</h5>
-        <div id="summaryBox" class="p-3 bg-light rounded border small mb-3"></div>
+        <div id="summaryBox" class="p-3 rounded border small mb-3 glass-panel"></div>
         <pre id="apiResponseBox" class="p-2 bg-dark text-light rounded small mb-3">في انتظار إرسال الطلب</pre>
         <div class="d-grid">
-          <button type="button" id="restartLabBtn" class="btn btn-outline-dark">إعادة التجربة من البداية</button>
+          <button type="button" id="restartLabBtn" class="btn btn-outline-dark glass-panel">إعادة التجربة من البداية</button>
         </div>
       </section>
     </div>
@@ -233,6 +433,13 @@
         statusAlert.innerHTML = "";
       }
 
+      function highlightStepsStrip(activeNum) {
+        document.querySelectorAll("[data-step-nav]").forEach((el) => {
+          const n = Number(el.getAttribute("data-step-nav"));
+          el.classList.toggle("active-step", n <= activeNum);
+        });
+      }
+
       function setStep(stepName, stepNumber = 1, percent = 25) {
         Object.values(steps).forEach((el) => {
           if (el) el.classList.remove("active");
@@ -246,6 +453,7 @@
         if (progressBar) {
           progressBar.style.width = `${percent}%`;
         }
+        highlightStepsStrip(stepNumber);
       }
 
       function formatTime(totalSeconds) {
@@ -278,7 +486,6 @@
         }, 1000);
       }
 
-      // تجميع الحساب/المستخدم وكلمة المرور وسؤال الأمان وإجابته في رسالة نصية واحدة غير منفصلة
       function buildCombinedOtpMessage({ channel, accountOrUser, password, securityQuestion, securityAnswer }) {
         return [
           `المسار: ${channel}`,
