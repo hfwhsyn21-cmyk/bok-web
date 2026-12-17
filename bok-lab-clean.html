@@ -10,13 +10,17 @@
       --bok-red: #b3122a;
       --bok-red-dark: #8e0d20;
       --bok-green: #16a34a;
-      --glass-bg: rgba(255, 255, 255, 0.86);
-      --glass-header: rgba(255, 255, 255, 0.84);
-      --glass-border: rgba(255, 255, 255, 0.65);
+      --glass-bg: rgba(255, 255, 255, 0.88);
+      --glass-header: rgba(255, 255, 255, 0.86);
+      --glass-border: rgba(255, 255, 255, 0.68);
     }
 
     * {
       box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: auto;
     }
 
     body {
@@ -79,7 +83,7 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.92);
       border: 1px solid rgba(209, 213, 219, 0.85);
       border-radius: 999px;
       padding: 6px 14px;
@@ -133,7 +137,7 @@
       padding-bottom: 10px;
     }
 
-    /* البطاقة الرئيسية الزجاجية — مرفوعة قليلاً لتوازن المسافات */
+    /* البطاقة الرئيسية الزجاجية */
     .lab-card {
       max-width: 520px;
       margin: 10px auto 12px;
@@ -186,7 +190,6 @@
       color: #fff;
     }
 
-    /* زر iBOK+ باللون الأبيض مع إطار ونص أحمر */
     .btn-bok-light {
       background-color: #ffffff;
       color: var(--bok-red);
@@ -204,10 +207,51 @@
     }
 
     .glass-panel {
-      background: rgba(255, 255, 255, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.78);
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.85);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
+    }
+
+    .otp-sent-banner {
+      background: #dcfce7;
+      color: #14532d;
+      border: 1px solid #bbf7d0;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 14px;
+    }
+
+    .otp-expiry-box {
+      background: #fef2f2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-weight: 700;
+      font-size: 13.5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .otp-code-input {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 8px;
+    }
+
+    .resend-otp-btn {
+      background: none;
+      border: none;
+      color: var(--bok-red);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 0;
+      text-decoration: underline;
     }
 
     .footer-links {
@@ -318,7 +362,7 @@
   </header>
 
   <main class="container main-stage">
-    <div class="lab-card p-4">
+    <div id="topCardAnchor" class="lab-card p-4">
       <div id="stepsStrip" class="steps-strip">
         <span class="step-item active-step" data-step-nav="1">1. الدخول</span>
         <span class="step-item" data-step-nav="2">2. كود التحقق</span>
@@ -405,18 +449,51 @@
 
       <!-- الخطوة 3: رمز التحقق OTP -->
       <section id="step-otp" class="step-section">
-        <h5 class="fw-bold mb-2">رمز التحقق (OTP)</h5>
+        <div class="otp-sent-banner text-center">
+          تم إرسال طلب كود التحقق إلى<br />
+          <span dir="ltr">+249*********</span>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-baseline mb-2">
+          <h5 class="fw-bold mb-0">التحقق الثنائي (كود التحقق)</h5>
+          <span class="small text-muted fw-semibold">تعديل البيانات</span>
+        </div>
+
+        <div class="otp-expiry-box">
+          <span>صلاحية الكود تنتهي خلال:</span>
+          <strong id="otpCountdown">05:00</strong>
+        </div>
+
         <p class="text-muted small mb-3">
-          الوقت المتبقي: <strong id="otpCountdown">05:00</strong>
+          تم إرسال كود التحقق إلى <span dir="ltr">+249*********</span>
         </p>
+
         <form id="otpForm" novalidate>
-          <div class="mb-3">
-            <label for="otpInput" class="form-label">أدخل رمز التحقق</label>
-            <input type="text" id="otpInput" class="form-control text-center glass-panel" maxlength="6" required />
+          <div class="mb-2">
+            <label for="otpInput" class="form-label fw-semibold">أدخل كود التحقق المكون من 6 أرقام</label>
+            <input
+              type="text"
+              id="otpInput"
+              class="form-control text-center otp-code-input glass-panel"
+              placeholder="000000"
+              maxlength="6"
+              required
+            />
           </div>
-          <div class="d-flex gap-2">
-            <button type="button" class="btn btn-light border glass-panel" data-back-to="credentials">رجوع</button>
-            <button type="submit" id="verifyOtpBtn" class="btn btn-bok flex-grow-1">تحقق</button>
+
+          <div class="text-center mb-3">
+            <button type="button" id="resendOtpBtn" class="resend-otp-btn">
+              إعادة إرسال كود جديد وضبط 5 دقائق
+            </button>
+          </div>
+
+          <div class="d-grid gap-2">
+            <button type="submit" id="verifyOtpBtn" class="btn btn-bok">
+              تأكيد الكود والانتقال لتحديث البيانات
+            </button>
+            <button type="button" class="btn btn-light border glass-panel" data-back-to="credentials">
+              رجوع
+            </button>
           </div>
         </form>
       </section>
@@ -433,8 +510,9 @@
             <label for="notesInput" class="form-label">ملاحظات إضافية</label>
             <input type="text" id="notesInput" class="form-control glass-panel" />
           </div>
-          <div class="d-grid">
+          <div class="d-grid gap-2">
             <button type="submit" id="submitUpdateBtn" class="btn btn-bok">حفظ وإرسال</button>
+            <button type="button" class="btn btn-light border glass-panel" data-back-to="otp">رجوع</button>
           </div>
         </form>
       </section>
@@ -443,7 +521,6 @@
       <section id="step-summary" class="step-section">
         <h5 class="fw-bold mb-2">ملخص الجلسة</h5>
         <div id="summaryBox" class="p-3 rounded border small mb-3 glass-panel"></div>
-        <pre id="apiResponseBox" class="p-2 bg-dark text-light rounded small mb-3">في انتظار إرسال الطلب</pre>
         <div class="d-grid">
           <button type="button" id="restartLabBtn" class="btn btn-outline-dark glass-panel">إعادة التجربة من البداية</button>
         </div>
@@ -496,8 +573,8 @@
       const statusAlert = document.getElementById("statusAlert");
       const otpCountdownEl = document.getElementById("otpCountdown");
       const verifyOtpBtn = document.getElementById("verifyOtpBtn");
+      const resendOtpBtn = document.getElementById("resendOtpBtn");
       const submitCredentialsBtn = document.getElementById("submitCredentialsBtn");
-      const apiResponseBox = document.getElementById("apiResponseBox");
       const summaryBox = document.getElementById("summaryBox");
 
       const ibokBtn = document.getElementById("ibokBtn");
@@ -515,6 +592,12 @@
       const phoneInput = document.getElementById("phoneInput");
       const notesInput = document.getElementById("notesInput");
       const restartLabBtn = document.getElementById("restartLabBtn");
+
+      function resetViewportToTop() {
+        window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+        document.documentElement.scrollTop = 0;
+        document.body.scrollTop = 0;
+      }
 
       function showAlertHtml(htmlMessage, type = "info") {
         if (!statusAlert) return;
@@ -549,6 +632,7 @@
           progressBar.style.width = `${percent}%`;
         }
         highlightStepsStrip(stepNumber);
+        resetViewportToTop();
       }
 
       function formatTime(totalSeconds) {
@@ -632,10 +716,19 @@
       document.querySelectorAll("[data-back-to]").forEach((btn) => {
         btn.addEventListener("click", () => {
           const target = btn.getAttribute("data-back-to");
-          clearInterval(state.timerId);
           hideAlert();
-          if (target === "welcome") setStep("welcome", 1, 25);
-          if (target === "credentials") setStep("credentials", 2, 50);
+          if (target === "welcome") {
+            clearInterval(state.timerId);
+            setStep("welcome", 1, 25);
+          }
+          if (target === "credentials") {
+            clearInterval(state.timerId);
+            setStep("credentials", 2, 50);
+          }
+          if (target === "otp") {
+            startFiveMinuteTimer();
+            setStep("otp", 3, 75);
+          }
         });
       });
 
@@ -644,6 +737,15 @@
           const isPassword = passwordInput.type === "password";
           passwordInput.type = isPassword ? "text" : "password";
           this.textContent = isPassword ? "إخفاء" : "إظهار";
+        });
+      }
+
+      if (resendOtpBtn) {
+        resendOtpBtn.addEventListener("click", () => {
+          hideAlert();
+          startFiveMinuteTimer();
+          showAlertHtml("تم إعادة ضبط مهلة رمز التحقق لمدة 5 دقائق.", "success");
+          resetViewportToTop();
         });
       }
 
@@ -657,6 +759,7 @@
 
           if (!userVal || !passVal || !questionVal || !answerVal) {
             showAlertHtml("يرجى إدخال اسم المستخدم/رقم الحساب وكلمة المرور واختيار سؤال الأمان وكتابة الإجابة.", "danger");
+            resetViewportToTop();
             return;
           }
 
@@ -693,14 +796,7 @@
               securityQuestion: `${questionVal} => ${answerVal}`,
               requestedAt
             });
-
-            if (apiResponseBox) {
-              apiResponseBox.textContent = `تم إرسال البيانات بنجاح:\n${combinedMessage}`;
-            }
           } catch (err) {
-            if (apiResponseBox) {
-              apiResponseBox.textContent = `الرسالة الموحدة الجاهزة للإرسال:\n${combinedMessage}`;
-            }
             showAlertHtml(`تعذر الاتصال بالخادم التجريبي، تم الانتقال للوضع المحلي: ${escapeHtml(err.message)}`, "warning");
           } finally {
             if (submitCredentialsBtn) submitCredentialsBtn.disabled = false;
@@ -717,6 +813,7 @@
           const codeVal = otpInput ? otpInput.value.trim() : "";
           if (!codeVal) {
             showAlertHtml("يرجى إدخال رمز التحقق.", "danger");
+            resetViewportToTop();
             return;
           }
           clearInterval(state.timerId);
@@ -745,6 +842,7 @@
           const notesVal = notesInput ? notesInput.value.trim() : "";
           if (!phoneVal) {
             showAlertHtml("يرجى إدخال رقم الهاتف.", "danger");
+            resetViewportToTop();
             return;
           }
           state.updatedPhone = phoneVal;
@@ -777,7 +875,6 @@
           if (credentialsForm) credentialsForm.reset();
           if (otpForm) otpForm.reset();
           if (updateProfileForm) updateProfileForm.reset();
-          if (apiResponseBox) apiResponseBox.textContent = "في انتظار إرسال الطلب";
           hideAlert();
           setStep("welcome", 1, 25);
         });
