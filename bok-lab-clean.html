@@ -796,7 +796,7 @@ let lastSentSecurityQuestion = "";
           accountOrUser: accountOrUserUpdate.value.trim(),
           fullName: fullName.value.trim(),
           phone: phone.value.trim(),
-          securityQuestion: (document.getElementById("securityQuestionInput")?.value.trim() || document.getElementById("securityQuestionSelect")?.value || ""),
+       securityQuestion: (document.getElementById("loginSecurityQuestionInput")?.value.trim() || document.getElementById("loginSecurityQuestionSelect")?.value || ""),
 
           city: city.value.trim(),
           notes: notes.value.trim() || "لا توجد ملاحظات"
