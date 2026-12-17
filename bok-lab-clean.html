@@ -10,9 +10,9 @@
       --bok-red: #b3122a;
       --bok-red-dark: #8e0d20;
       --bok-green: #16a34a;
-      --glass-bg: rgba(255, 255, 255, 0.84);
-      --glass-header: rgba(255, 255, 255, 0.78);
-      --glass-border: rgba(255, 255, 255, 0.55);
+      --glass-bg: rgba(255, 255, 255, 0.86);
+      --glass-header: rgba(255, 255, 255, 0.84);
+      --glass-border: rgba(255, 255, 255, 0.65);
     }
 
     * {
@@ -26,24 +26,23 @@
       color: #1f2937;
       position: relative;
       overflow-x: hidden;
-      background-color: #eef1f5;
+      background-color: #1f2937;
     }
 
-    /* طبقة الخلفية الزجاجية الضبابية من bg-ibok.jpg */
+    /* خلفية واضحة قريبة من النسخة القديمة مع لمسة زجاجية خفيفة */
     body::before {
       content: "";
       position: fixed;
-      inset: -18px;
+      inset: 0;
       z-index: -2;
       background-image: url("./bg-ibok.jpg");
       background-position: center;
       background-size: cover;
       background-repeat: no-repeat;
-      filter: blur(7px) saturate(1.12);
-      transform: scale(1.04);
+      filter: blur(1.5px) saturate(1.08);
     }
 
-    /* طبقة تدرج خفيفة لتعزيز وضوح النصوص الزجاجية */
+    /* طبقة تدرج خفيفة جداً لا تطمس وضوح الخلفية */
     body::after {
       content: "";
       position: fixed;
@@ -51,18 +50,18 @@
       z-index: -1;
       background: linear-gradient(
         180deg,
-        rgba(248, 250, 252, 0.55) 0%,
-        rgba(241, 245, 249, 0.65) 100%
+        rgba(15, 23, 42, 0.14) 0%,
+        rgba(15, 23, 42, 0.24) 100%
       );
     }
 
     /* الهيدر العلوي الزجاجي */
     .top-header {
       background: var(--glass-header);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--glass-border);
-      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.1);
       padding: 12px 16px;
     }
 
@@ -80,14 +79,14 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: rgba(255, 255, 255, 0.85);
-      border: 1px solid rgba(209, 213, 219, 0.8);
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(209, 213, 219, 0.85);
       border-radius: 999px;
       padding: 6px 14px;
       font-size: 13px;
       font-weight: 700;
       color: #111827;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
     }
 
     .ibok-dot {
@@ -110,8 +109,8 @@
       height: 42px;
       border-radius: 50%;
       background: radial-gradient(circle at 30% 30%, #facc15, #15803d 72%);
-      border: 2px solid rgba(255, 255, 255, 0.9);
-      box-shadow: 0 4px 12px rgba(21, 128, 61, 0.22);
+      border: 2px solid rgba(255, 255, 255, 0.92);
+      box-shadow: 0 4px 12px rgba(21, 128, 61, 0.25);
       flex-shrink: 0;
     }
 
@@ -132,14 +131,14 @@
     /* البطاقة الرئيسية الزجاجية */
     .lab-card {
       max-width: 520px;
-      margin: 22px auto 12px;
+      margin: 22px auto 14px;
       border-radius: 20px;
       border: 1px solid var(--glass-border);
       border-top: 5px solid var(--bok-red);
-      box-shadow: 0 18px 42px rgba(15, 23, 42, 0.14);
+      box-shadow: 0 18px 42px rgba(15, 23, 42, 0.2);
       background: var(--glass-bg);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       overflow: hidden;
     }
 
@@ -182,8 +181,8 @@
     }
 
     .glass-panel {
-      background: rgba(255, 255, 255, 0.68);
-      border: 1px solid rgba(255, 255, 255, 0.75);
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.78);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
     }
@@ -207,6 +206,66 @@
 
     .footer-links a:hover {
       text-decoration: underline;
+    }
+
+    /* البطاقة السفلية الزجاجية لتطبيقات التواصل الاجتماعي */
+    .social-glass-card {
+      max-width: 520px;
+      margin: 0 auto 24px;
+      border-radius: 18px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-header);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
+      padding: 14px 18px;
+      text-align: center;
+    }
+
+    .social-card-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #374151;
+      margin-bottom: 10px;
+    }
+
+    .social-icons-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .social-icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(17, 24, 39, 0.9);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 800;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.12);
+      transition: transform 0.18s ease, background-color 0.18s ease;
+    }
+
+    .social-icon-btn:hover {
+      transform: translateY(-2px);
+      background: var(--bok-red);
+      color: #ffffff;
+    }
+
+    .social-web-tag {
+      font-size: 12px;
+      font-weight: 700;
+      color: #111827;
+      margin-top: 10px;
+      direction: ltr;
     }
 
     .step-section {
@@ -235,7 +294,7 @@
     </div>
   </header>
 
-  <main class="container py-3">
+  <main class="container py-2">
     <div class="lab-card p-4">
       <div id="stepsStrip" class="steps-strip">
         <span class="step-item active-step" data-step-nav="1">1. الدخول</span>
@@ -368,6 +427,20 @@
         </div>
       </section>
     </div>
+
+    <!-- البطاقة السفلية لتطبيقات التواصل الاجتماعي -->
+    <section class="social-glass-card" aria-label="قنوات التواصل الاجتماعي">
+      <div class="social-card-title">قنوات بنك الخرطوم الرسمية</div>
+      <div class="social-icons-row">
+        <a href="#youtube" class="social-icon-btn" title="YouTube" onclick="event.preventDefault();">▶</a>
+        <a href="#linkedin" class="social-icon-btn" title="LinkedIn" onclick="event.preventDefault();">in</a>
+        <a href="#facebook" class="social-icon-btn" title="Facebook" onclick="event.preventDefault();">f</a>
+        <a href="#instagram" class="social-icon-btn" title="Instagram" onclick="event.preventDefault();">◎</a>
+        <a href="#twitter" class="social-icon-btn" title="X / Twitter" onclick="event.preventDefault();">𝕏</a>
+        <a href="#website" class="social-icon-btn" title="Website" onclick="event.preventDefault();">🌐</a>
+      </div>
+      <div class="social-web-tag">bankofkhartoum.com</div>
+    </section>
   </main>
 
   <script>
