@@ -128,10 +128,15 @@
       letter-spacing: 0.2px;
     }
 
-    /* البطاقة الرئيسية الزجاجية */
+    .main-stage {
+      padding-top: 8px;
+      padding-bottom: 10px;
+    }
+
+    /* البطاقة الرئيسية الزجاجية — مرفوعة قليلاً لتوازن المسافات */
     .lab-card {
       max-width: 520px;
-      margin: 22px auto 14px;
+      margin: 10px auto 12px;
       border-radius: 20px;
       border: 1px solid var(--glass-border);
       border-top: 5px solid var(--bok-red);
@@ -162,7 +167,7 @@
       height: 3px;
       background: var(--bok-red);
       border-radius: 999px;
-      margin: 10px auto 14px;
+      margin: 8px auto 12px;
     }
 
     .btn-bok {
@@ -206,8 +211,8 @@
     }
 
     .footer-links {
-      margin-top: 22px;
-      padding-top: 16px;
+      margin-top: 18px;
+      padding-top: 14px;
       border-top: 1px solid rgba(209, 213, 219, 0.65);
       display: flex;
       flex-wrap: wrap;
@@ -229,14 +234,14 @@
     /* البطاقة السفلية الزجاجية لتطبيقات التواصل الاجتماعي */
     .social-glass-card {
       max-width: 520px;
-      margin: 0 auto 24px;
+      margin: 0 auto 16px;
       border-radius: 18px;
       border: 1px solid var(--glass-border);
       background: var(--glass-header);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
-      padding: 14px 18px;
+      padding: 12px 18px;
       text-align: center;
     }
 
@@ -282,7 +287,7 @@
       font-size: 12px;
       font-weight: 700;
       color: #111827;
-      margin-top: 10px;
+      margin-top: 8px;
       direction: ltr;
     }
 
@@ -312,7 +317,7 @@
     </div>
   </header>
 
-  <main class="container py-2">
+  <main class="container main-stage">
     <div class="lab-card p-4">
       <div id="stepsStrip" class="steps-strip">
         <span class="step-item active-step" data-step-nav="1">1. الدخول</span>
@@ -325,7 +330,7 @@
         <div id="progressBar" class="progress-bar bg-danger" role="progressbar" style="width: 25%;"></div>
       </div>
 
-      <div class="d-flex justify-content-end align-items-center mb-3">
+      <div class="d-flex justify-content-end align-items-center mb-2">
         <span id="stepIndicator" class="small text-muted fw-semibold">الخطوة 1 من 4</span>
       </div>
 
