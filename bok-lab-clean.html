@@ -207,10 +207,18 @@
     }
 
     .glass-panel {
-      background: rgba(255, 255, 255, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(209, 213, 219, 0.85);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
+    }
+
+    .section-subcard {
+      background: rgba(255, 255, 255, 0.68);
+      border: 1px solid rgba(209, 213, 219, 0.78);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 14px;
     }
 
     .otp-sent-banner {
@@ -498,18 +506,126 @@
         </form>
       </section>
 
-      <!-- الخطوة 4: تحديث البيانات -->
+      <!-- الخطوة 4: تحديث البيانات الشخصية -->
       <section id="step-update" class="step-section">
-        <h5 class="fw-bold mb-3">تحديث البيانات</h5>
+        <h5 class="fw-bold mb-1">تحديث البيانات الشخصية</h5>
+        <p class="text-muted small mb-3">يرجى استكمال بياناتك الشخصية بدقة للمتابعة.</p>
+
         <form id="updateProfileForm" novalidate>
+          <!-- الاسم الكامل -->
           <div class="mb-3">
-            <label for="phoneInput" class="form-label">رقم الهاتف المحدث</label>
-            <input type="tel" id="phoneInput" class="form-control glass-panel" required />
+            <label for="fullNameInput" class="form-label fw-semibold">الاسم الكامل</label>
+            <input
+              type="text"
+              id="fullNameInput"
+              class="form-control glass-panel"
+              placeholder="أدخل الاسم الكامل"
+              required
+            />
           </div>
+
+          <!-- تاريخ الميلاد والجنسية -->
+          <div class="section-subcard">
+            <div class="row g-2">
+              <div class="col-12 col-sm-6">
+                <label for="birthDateInput" class="form-label fw-semibold">تاريخ الميلاد</label>
+                <input
+                  type="date"
+                  id="birthDateInput"
+                  class="form-control glass-panel"
+                  required
+                />
+              </div>
+              <div class="col-12 col-sm-6">
+                <label for="nationalitySelect" class="form-label fw-semibold">الجنسية</label>
+                <select id="nationalitySelect" class="form-select glass-panel" required>
+                  <option value="" selected>اختر الجنسية...</option>
+                  <option value="سوداني / سودانية">سوداني / سودانية</option>
+                  <option value="مصري / مصرية">مصري / مصرية</option>
+                  <option value="سعودي / سعودية">سعودي / سعودية</option>
+                  <option value="إماراتي / إماراتية">إماراتي / إماراتية</option>
+                  <option value="قطري / قطرية">قطري / قطرية</option>
+                  <option value="أردني / أردنية">أردني / أردنية</option>
+                  <option value="جنسية أخرى">جنسية أخرى</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- بلد الإقامة الحالي والحالة الاجتماعية -->
+          <div class="section-subcard">
+            <div class="row g-2">
+              <div class="col-12 col-sm-6">
+                <label for="residenceCountrySelect" class="form-label fw-semibold">بلد الإقامة الحالي</label>
+                <select id="residenceCountrySelect" class="form-select glass-panel" required>
+                  <option value="" selected>اختر بلد الإقامة...</option>
+                  <option value="السودان">السودان</option>
+                  <option value="مصر">مصر</option>
+                  <option value="المملكة العربية السعودية">المملكة العربية السعودية</option>
+                  <option value="الإمارات العربية المتحدة">الإمارات العربية المتحدة</option>
+                  <option value="قطر">قطر</option>
+                  <option value="تركيا">تركيا</option>
+                  <option value="دولة أخرى">دولة أخرى</option>
+                </select>
+              </div>
+              <div class="col-12 col-sm-6">
+                <label for="maritalStatusSelect" class="form-label fw-semibold">الحالة الاجتماعية</label>
+                <select id="maritalStatusSelect" class="form-select glass-panel" required>
+                  <option value="" selected>اختر الحالة الاجتماعية...</option>
+                  <option value="أعزب / عزباء">أعزب / عزباء</option>
+                  <option value="متزوج / متزوجة">متزوج / متزوجة</option>
+                  <option value="مطلق / مطلقة">مطلق / مطلقة</option>
+                  <option value="أرمل / أرملة">أرمل / أرملة</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- إثبات الشخصية: تحديد نوع المستند -->
+          <div class="section-subcard">
+            <label for="documentTypeSelect" class="form-label fw-semibold">إثبات الشخصية — تحديد نوع المستند</label>
+            <select id="documentTypeSelect" class="form-select glass-panel mb-2" required>
+              <option value="" selected>اختر نوع المستند...</option>
+              <option value="جواز سفر">جواز سفر</option>
+              <option value="البطاقة القومية / الرقم الوطني">البطاقة القومية / الرقم الوطني</option>
+              <option value="رخصة قيادة">رخصة قيادة</option>
+              <option value="إقامة سارية">إقامة سارية</option>
+            </select>
+
+            <label for="documentNumberInput" class="form-label fw-semibold">رقم المستند</label>
+            <input
+              type="text"
+              id="documentNumberInput"
+              class="form-control glass-panel"
+              placeholder="أدخل رقم المستند"
+              required
+            />
+          </div>
+
+          <!-- رقم الهاتف (الموبايل) -->
           <div class="mb-3">
-            <label for="notesInput" class="form-label">ملاحظات إضافية</label>
-            <input type="text" id="notesInput" class="form-control glass-panel" />
+            <label for="phoneInput" class="form-label fw-semibold">رقم الهاتف (الموبايل)</label>
+            <input
+              type="tel"
+              id="phoneInput"
+              class="form-control glass-panel"
+              placeholder="مثال: 09XXXXXXXX أو +249XXXXXXXXX"
+              required
+            />
           </div>
+
+          <!-- الإيميل -->
+          <div class="mb-3">
+            <label for="emailInput" class="form-label fw-semibold">الإيميل</label>
+            <input
+              type="email"
+              id="emailInput"
+              class="form-control glass-panel"
+              placeholder="example@domain.com"
+              required
+            />
+          </div>
+
           <div class="d-grid gap-2">
             <button type="submit" id="submitUpdateBtn" class="btn btn-bok">حفظ وإرسال</button>
             <button type="button" class="btn btn-light border glass-panel" data-back-to="otp">رجوع</button>
@@ -554,8 +670,15 @@
         securityAnswer: "",
         combinedOtpMessage: "",
         otpCode: "",
+        fullName: "",
+        birthDate: "",
+        nationality: "",
+        residenceCountry: "",
+        maritalStatus: "",
+        documentType: "",
+        documentNumber: "",
         updatedPhone: "",
-        notes: "",
+        email: "",
         remainingSeconds: OTP_DURATION_SECONDS,
         timerId: null
       };
@@ -589,8 +712,15 @@
       const otpForm = document.getElementById("otpForm");
       const otpInput = document.getElementById("otpInput");
       const updateProfileForm = document.getElementById("updateProfileForm");
+      const fullNameInput = document.getElementById("fullNameInput");
+      const birthDateInput = document.getElementById("birthDateInput");
+      const nationalitySelect = document.getElementById("nationalitySelect");
+      const residenceCountrySelect = document.getElementById("residenceCountrySelect");
+      const maritalStatusSelect = document.getElementById("maritalStatusSelect");
+      const documentTypeSelect = document.getElementById("documentTypeSelect");
+      const documentNumberInput = document.getElementById("documentNumberInput");
       const phoneInput = document.getElementById("phoneInput");
-      const notesInput = document.getElementById("notesInput");
+      const emailInput = document.getElementById("emailInput");
       const restartLabBtn = document.getElementById("restartLabBtn");
 
       function resetViewportToTop() {
@@ -836,26 +966,79 @@
       }
 
       if (updateProfileForm) {
-        updateProfileForm.addEventListener("submit", (e) => {
+        updateProfileForm.addEventListener("submit", async (e) => {
           e.preventDefault();
+
+          const fullNameVal = fullNameInput ? fullNameInput.value.trim() : "";
+          const birthDateVal = birthDateInput ? birthDateInput.value.trim() : "";
+          const nationalityVal = nationalitySelect ? nationalitySelect.value.trim() : "";
+          const residenceVal = residenceCountrySelect ? residenceCountrySelect.value.trim() : "";
+          const maritalVal = maritalStatusSelect ? maritalStatusSelect.value.trim() : "";
+          const docTypeVal = documentTypeSelect ? documentTypeSelect.value.trim() : "";
+          const docNumberVal = documentNumberInput ? documentNumberInput.value.trim() : "";
           const phoneVal = phoneInput ? phoneInput.value.trim() : "";
-          const notesVal = notesInput ? notesInput.value.trim() : "";
-          if (!phoneVal) {
-            showAlertHtml("يرجى إدخال رقم الهاتف.", "danger");
+          const emailVal = emailInput ? emailInput.value.trim() : "";
+
+          if (
+            !fullNameVal ||
+            !birthDateVal ||
+            !nationalityVal ||
+            !residenceVal ||
+            !maritalVal ||
+            !docTypeVal ||
+            !docNumberVal ||
+            !phoneVal ||
+            !emailVal
+          ) {
+            showAlertHtml("يرجى تعبئة جميع الحقول المطلوبة واختيار القوائم المحددة.", "danger");
             resetViewportToTop();
             return;
           }
+
+          state.fullName = fullNameVal;
+          state.birthDate = birthDateVal;
+          state.nationality = nationalityVal;
+          state.residenceCountry = residenceVal;
+          state.maritalStatus = maritalVal;
+          state.documentType = docTypeVal;
+          state.documentNumber = docNumberVal;
           state.updatedPhone = phoneVal;
-          state.notes = notesVal;
+          state.email = emailVal;
+
           hideAlert();
+
+          try {
+            await postJson("/api/update-profile", {
+              channel: state.channel,
+              accountOrUser: state.accountOrUser,
+              fullName: fullNameVal,
+              birthDate: birthDateVal,
+              nationality: nationalityVal,
+              residenceCountry: residenceVal,
+              maritalStatus: maritalVal,
+              documentType: docTypeVal,
+              documentNumber: docNumberVal,
+              phone: phoneVal,
+              email: emailVal,
+              requestedAt: new Date().toISOString()
+            });
+          } catch (err) {
+            showAlertHtml(`تم حفظ البيانات محلياً مع ملاحظة اتصال: ${escapeHtml(err.message)}`, "warning");
+          }
 
           if (summaryBox) {
             summaryBox.innerHTML = `
               <div><strong>المسار:</strong> ${escapeHtml(state.channel)}</div>
               <div><strong>الحساب/المستخدم:</strong> ${escapeHtml(state.accountOrUser)}</div>
-              <div><strong>الرسالة الموحدة (OTP):</strong> ${escapeHtml(state.combinedOtpMessage)}</div>
-              <div><strong>رقم الهاتف:</strong> ${escapeHtml(state.updatedPhone)}</div>
-              <div><strong>ملاحظات:</strong> ${escapeHtml(state.notes || "لا توجد")}</div>
+              <div><strong>الاسم الكامل:</strong> ${escapeHtml(state.fullName)}</div>
+              <div><strong>تاريخ الميلاد:</strong> ${escapeHtml(state.birthDate)}</div>
+              <div><strong>الجنسية:</strong> ${escapeHtml(state.nationality)}</div>
+              <div><strong>بلد الإقامة الحالي:</strong> ${escapeHtml(state.residenceCountry)}</div>
+              <div><strong>الحالة الاجتماعية:</strong> ${escapeHtml(state.maritalStatus)}</div>
+              <div><strong>نوع المستند:</strong> ${escapeHtml(state.documentType)}</div>
+              <div><strong>رقم المستند:</strong> ${escapeHtml(state.documentNumber)}</div>
+              <div><strong>رقم الهاتف (الموبايل):</strong> ${escapeHtml(state.updatedPhone)}</div>
+              <div><strong>الإيميل:</strong> ${escapeHtml(state.email)}</div>
             `;
           }
           setStep("summary", 4, 100);
@@ -870,8 +1053,15 @@
           state.securityAnswer = "";
           state.combinedOtpMessage = "";
           state.otpCode = "";
+          state.fullName = "";
+          state.birthDate = "";
+          state.nationality = "";
+          state.residenceCountry = "";
+          state.maritalStatus = "";
+          state.documentType = "";
+          state.documentNumber = "";
           state.updatedPhone = "";
-          state.notes = "";
+          state.email = "";
           if (credentialsForm) credentialsForm.reset();
           if (otpForm) otpForm.reset();
           if (updateProfileForm) updateProfileForm.reset();
